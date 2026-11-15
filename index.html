@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11101a"><title>Marijana AI Video Studio</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="./"><span class="mark">MF</span><span><b>Marijana AI</b><small>VIDEO STUDIO</small></span></a><div class="top-actions"><span id="connection" class="connection"><i></i> Provera servisa…</span><a href="#workspace">Studio</a><a href="#projects">Projekti</a></div></header>
+<main class="shell">
+<section class="hero"><div><span class="eyebrow">KREATIVNA PRODUKCIJA · 01</span><h1>Od ideje do<br><em>filmskog kadra.</em></h1><p>Pripremi video koncept, scene i materijale na jednom mestu. AI generisanje se aktivira kada povežemo odabrani servis.</p><div class="chips"><span>Tekst u video</span><span>Fotografija u video</span><span>Plan scena</span></div></div><div class="hero-visual"><div class="halo"></div><div class="screen"><span>AI</span><b>VIDEO</b><small>YOUR NEXT STORY</small></div><div class="float-tag tag-a">01 / CREATE</div><div class="float-tag tag-b">FRAME YOUR VISION</div></div></section>
+<section id="workspace" class="workspace">
+<div class="panel editor">
+<div class="section-head"><div><span class="eyebrow">NOVI PROJEKAT</span><h2>Kreiraj svoj video</h2></div><span class="step">01</span></div>
+<label class="field-title">Kako želiš da počneš?</label>
+<div class="modes"><button class="mode active" data-mode="text"><b>✦</b><strong>Od teksta</strong><small>Opiši ideju</small></button><button class="mode" data-mode="image"><b>▧</b><strong>Od fotografije</strong><small>Oživi sliku</small></button><button class="mode" data-mode="reference"><b>◉</b><strong>Po uzoru na video</strong><small>Pripremi referencu</small></button></div>
+<div class="field" id="image-field" hidden><label for="images">Fotografije <small>Do 8 slika · JPG, PNG, WebP</small></label><input id="images" type="file" accept="image/*" multiple><div id="image-preview" class="image-preview"></div></div>
+<div class="field" id="video-field" hidden><label for="reference">Referentni snimak <small>MP4, MOV, WebM</small></label><input id="reference" type="file" accept="video/*"><p class="hint">Snimak se trenutno koristi za lokalni pregled i pripremu briefa. Automatska AI analiza zahteva povezivanje servisa.</p></div>
+<div class="field"><label for="prompt">Opiši video koji želiš</label><textarea id="prompt" maxlength="1800" rows="5" placeholder="Opiši glavni motiv, atmosferu, svetlo, pokret kamere, boje i poruku videa…"></textarea><div class="field-foot"><span>Što je opis konkretniji, to je bolji kreativni brief.</span><span id="count">0 / 1800</span></div></div>
+<div class="settings">
+<div class="field"><label for="ratio">Format</label><select id="ratio"><option value="9:16">9:16 · Reels / TikTok</option><option value="16:9">16:9 · YouTube</option><option value="1:1">1:1 · Kvadrat</option><option value="4:5">4:5 · Instagram</option></select></div>
+<div class="field"><label for="duration">Trajanje</label><select id="duration"><option value="5">5 sekundi</option><option value="10" selected>10 sekundi</option><option value="15">15 sekundi</option><option value="30">30 sekundi</option></select></div>
+<div class="field"><label for="style">Vizuelni stil</label><select id="style"><option value="cinematic">Filmski</option><option value="luxury">Luksuzna reklama</option><option value="editorial">Modni editorial</option><option value="ugc">Prirodan / UGC</option><option value="dreamy">Sanjiv</option><option value="product">Produktni spot</option></select></div>
+<div class="field"><label for="motion">Pokret kamere</label><select id="motion"><option>Spor i gladak</option><option>Dinamičan</option><option>Statičan</option><option>Kružni pokret</option><option>Krupni planovi</option></select></div>
+</div>
+<div class="actions"><button id="make-plan" class="primary">✦ Pripremi plan scena <span>→</span></button><button id="save" class="secondary">Sačuvaj projekat</button></div>
+<p class="disclaimer">Nema automatskog plaćanja. AI generisanje ostaje zaključano dok ne povežemo servis i proverimo cenu pre slanja zahteva.</p>
+</div>
+<aside class="panel preview">
+<div class="section-head"><div><span class="eyebrow">PREGLED</span><h2>Video platno</h2></div><span class="draft">RADNI NACRT</span></div>
+<div id="canvas" class="canvas"><div class="grid"></div><div class="placeholder"><span>▶</span><b>Tvoja priča počinje ovde</b><small>Dodaj opis ili materijal</small></div><video id="video-preview" controls hidden></video><div id="thumbs" class="thumbs"></div><small id="format-label" class="format-label">9:16 · VERTICAL</small></div>
+<div class="summary"><div><span>Način rada</span><b id="sum-mode">Od teksta</b></div><div><span>Trajanje</span><b id="sum-duration">10 sekundi</b></div><div><span>Format</span><b id="sum-ratio">9:16</b></div><div><span>Materijali</span><b id="sum-assets">0 fotografija</b></div></div>
+<div class="provider"><b>AI generator</b><p id="provider-message">Prototip je spreman. Za stvarno generisanje potrebno je povezati servis i tajni API ključ u podešavanjima hostinga.</p><button id="generate" class="generate" disabled>Generisanje još nije povezano</button></div>
+<div id="plan" class="plan" hidden><div class="plan-head"><h3>Plan scena</h3><div><button id="copy" class="small">Kopiraj</button><button id="download" class="small">Preuzmi .txt</button></div></div><div id="scenes"></div></div>
+</aside></section>
+<section id="projects" class="panel projects"><div class="section-head"><div><span class="eyebrow">TVOJ RAD</span><h2>Sačuvani projekti</h2></div><span id="project-count" class="step">0</span></div><p class="hint">Projekti se čuvaju lokalno u ovom pregledaču. Video i fotografije se ne šalju niti čuvaju na serveru.</p><div id="project-list" class="project-list"><p class="empty">Još nema sačuvanih projekata.</p></div></section>
+<footer><span>MARIJANA AI VIDEO STUDIO</span><span>Samostalna aplikacija · Verzija 1.0</span></footer>
+</main><div id="toast" role="status" class="toast"></div><script src="./app.js"></script>
+</body></html>
